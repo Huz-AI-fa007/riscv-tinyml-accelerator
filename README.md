@@ -116,9 +116,36 @@ Each stage was built with a self-checking testbench, and every testbench was che
 **riscv-tests** ([details](verification/riscv-tests/README.md)): all 43 `rv32ui` and 8 `rv32um` tests from [riscv-software-src/riscv-tests](https://github.com/riscv-software-src/riscv-tests), compiled unchanged with a bare startup file (the core has no CSRs). 49 pass. The 2 others are not applicable to this design: `fence_i` needs the Zifencei extension and writable instruction memory (the core is Harvard with read-only instruction memory), and `ma_data` needs misaligned access support or traps (the core has neither).
 
 ![Book testbench](docs/img/tb_book.png)
-![Waveform](docs/img/tb_waveform.png)
 
-<!-- SCREENSHOTS: add Vivado waveforms here, e.g. docs/img/wave_forwarding_stall.png, wave_divider.png, wave_dot4a.png, console_riscv_tests.png -->
+### Simulation results in Vivado (xsim)
+
+All screenshots below are from behavioral simulation of this RTL in Vivado 2025.2.
+
+**riscv-tests: 49 / 51 pass** (`tb_riscv_tests`, all 51 programs in one run):
+
+![riscv-tests console](docs/img/vivado/console_riscv_tests.png)
+
+**Load-use hazard.** `lw x14, 4(x13)` is followed by `addi x6, x14, 0`, which needs x14 before the load has returned. The hazard unit holds the fetch and decode stages for one cycle (`StallF`, `StallD`) and inserts a bubble in execute (`FlushE`). One cycle later the loaded value is ready and is forwarded to the waiting instruction.
+
+![Load-use stall](docs/img/vivado/wave_load_use_stall.png)
+
+**Taken branch.** The branch resolves in execute (`PCSrcE = 1`), the PC jumps from `0x210` back to `0x1e4`, and the two wrong-path instructions behind it are flushed (`FlushD`, `FlushE`). The forwarding selects (`ForwardAE`, `ForwardBE`) change every cycle as results are passed back from memory (2) and writeback (1).
+
+![Branch flush](docs/img/vivado/wave_branch_flush.png)
+
+**Multi-cycle divider** (`rv32um-div`, `div` of 20 / 6). The divider FSM goes IDLE, BUSY for 32 cycles (`cnt` 0..31, one quotient bit per cycle), DONE. While `DivBusyE` is high the pipeline is stalled (`StallF`, `StallD`, `StallE`) and a bubble goes to memory (`FlushM`). Result: Q = 3, R = 2.
+
+![Divider](docs/img/vivado/wave_divider.png)
+
+**`dot4a` accelerator during the MNIST inference** (`tb_uart`, layer 1). Four `dot4a` in a row each multiply 4 int8 pixels (`SrcAE`) by 4 int8 weights (`SrcBE`) and add to the accumulator. The first one reads the accumulator from the register file (`ForwardCE = 0`); the next three get it forwarded straight from the previous `dot4a` (`ForwardCE = 2`), so the chain runs one instruction per cycle with no stalls: 85514, 85402, 69087, 64184, 64144.
+
+![dot4a chain](docs/img/vivado/wave_dot4a.png)
+
+**UART receiver** (`tb_uart_unit`). The testbench sends 0x00, 0xFF, 0x55 at 115200 baud. `uart_rx` goes IDLE, START, DATA, STOP; `cnt` counts 217 clocks per bit, `bitn` counts the 8 data bits, and `shreg` fills LSB first (0x80, 0xC0 ... 0xFF and 0x7F, 0xBF ... 0x55). Each byte gives exactly one `rvalid` pulse.
+
+![UART RX](docs/img/vivado/wave_uart_rx.png)
+
+![UART unit test console](docs/img/vivado/console_uart_unit.png)
 
 ## FPGA results (Basys 3, XC7A35T, Vivado 2025.2)
 
