@@ -2,7 +2,9 @@
 
 A 5-stage pipelined **RV32IM** RISC-V core written from scratch in SystemVerilog, extended with a **custom int8 dot-product instruction** (`dot4` / `dot4a`), and built into a small SoC on a Digilent **Basys 3** (Artix-7). You draw a digit with the mouse on a laptop, the picture goes over USB-UART, and the core classifies it on the board with an int8 MNIST neural network. The custom instruction makes it **3.9× faster** than plain RV32IM.
 
-<!-- DEMO: put the demo video / GIF here, e.g.  [![Demo](docs/img/demo.gif)](https://youtu.be/...) -->
+[![Demo: draw a digit on the laptop, the Basys 3 classifies it](docs/img/demo.gif)](docs/demo/demo.mp4)
+
+*Draw a digit on the laptop, it goes over USB-UART, the RISC-V core on the Basys 3 classifies it. Full video (2 min): [docs/demo/demo.mp4](docs/demo/demo.mp4)*
 
 | | |
 |---|---|
@@ -159,7 +161,20 @@ All screenshots below are from behavioral simulation of this RTL in Vivado 2025.
 
 Timing at 25 MHz: **WNS +9.737 ns**, no failing endpoints (Fmax ≈ 33 MHz). Total on-chip power 0.217 W (0.144 W dynamic).
 
-<!-- PHOTOS: docs/img/board_result.jpg, docs/img/demo_draw.jpg -->
+### On the real board
+
+A drawn **7**, classified with plain RV32IM instructions (SW15 off) and with the `dot4a` accelerator (SW15 on). In both modes the board gives exactly the same 10 outputs as the PC model; the accelerator does it in a quarter of the time.
+
+| Plain RV32IM: 110 212 cycles = **4408 µs** | With `dot4a`: 27 640 cycles = **1106 µs** |
+|---|---|
+| ![Laptop, plain RV32IM](docs/img/board/laptop_rv32im.jpg) | ![Laptop, dot4a](docs/img/board/laptop_dot4a.jpg) |
+| ![Board shows 4408 us](docs/img/board/board_time_rv32im.jpg) | ![Board shows 1105 us](docs/img/board/board_time_dot4a.jpg) |
+
+Holding btnU shows the inference time in µs on the 7-segment display. Normally the display shows `count | A or C | digit`: below, `03 A 7` means third image, **A**ccelerator mode, predicted digit **7**.
+
+| | |
+|---|---|
+| ![Board result 03A7](docs/img/board/board_result_7.jpg) | ![Board result](docs/img/board/board_result_2.jpg) |
 
 ## Repository layout
 
