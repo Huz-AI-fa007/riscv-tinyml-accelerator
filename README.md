@@ -193,4 +193,4 @@ docs/img/        diagrams
 - Pipeline structure follows Harris & Harris, *Digital Design and Computer Architecture, RISC-V Edition*.
 - [riscv-tests](https://github.com/riscv-software-src/riscv-tests) by the RISC-V community.
 - MNIST dataset by Y. LeCun, C. Cortes and C. Burges.
-- Developed with help from Claude (Anthropic) for testbenches, test programs, the training script and documentation; the RTL was written by me.
+
