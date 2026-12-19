@@ -1,0 +1,13 @@
+# Vivado project output (rebuild from sources)
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+*.jou
+*.log
+*.str
+*.xpr
+__pycache__/

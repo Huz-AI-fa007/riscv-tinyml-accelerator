@@ -1,0 +1,1263 @@
+
+rv32ui-ld_st.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+00000000 <_start>:
+       0:      	addi	ra, zero, 0x0
+       4:      	addi	sp, zero, 0x0
+       8:      	addi	gp, zero, 0x0
+       c:      	addi	tp, zero, 0x0
+      10:      	addi	t0, zero, 0x0
+      14:      	addi	t1, zero, 0x0
+      18:      	addi	t2, zero, 0x0
+      1c:      	addi	s0, zero, 0x0
+      20:      	addi	s1, zero, 0x0
+      24:      	addi	a0, zero, 0x0
+      28:      	addi	a1, zero, 0x0
+      2c:      	addi	a2, zero, 0x0
+      30:      	addi	a3, zero, 0x0
+      34:      	addi	a4, zero, 0x0
+      38:      	addi	a5, zero, 0x0
+      3c:      	addi	a6, zero, 0x0
+      40:      	addi	a7, zero, 0x0
+      44:      	addi	s2, zero, 0x0
+      48:      	addi	s3, zero, 0x0
+      4c:      	addi	s4, zero, 0x0
+      50:      	addi	s5, zero, 0x0
+      54:      	addi	s6, zero, 0x0
+      58:      	addi	s7, zero, 0x0
+      5c:      	addi	s8, zero, 0x0
+      60:      	addi	s9, zero, 0x0
+      64:      	addi	s10, zero, 0x0
+      68:      	addi	s11, zero, 0x0
+      6c:      	addi	t3, zero, 0x0
+      70:      	addi	t4, zero, 0x0
+      74:      	addi	t5, zero, 0x0
+      78:      	addi	t6, zero, 0x0
+
+0000007c <test_2>:
+      7c:      	addi	gp, zero, 0x2
+
+00000080 <.Lpcrel_hi0>:
+      80:      	auipc	sp, 0x2
+      84:      	addi	sp, sp, -0x80
+      88:      	addi	ra, zero, -0x23
+      8c:      	sb	ra, 0x0(sp)
+      90:      	lb	a4, 0x0(sp)
+      94:      	sb	a4, 0x0(sp)
+      98:      	lb	sp, 0x0(sp)
+      9c:      	addi	t2, zero, -0x23
+      a0:      	bne	sp, t2, 0xee4 <fail>
+
+000000a4 <.Lpcrel_hi1>:
+      a4:      	auipc	sp, 0x2
+      a8:      	addi	sp, sp, -0xa4
+      ac:      	sw	sp, 0x8(sp)
+      b0:      	lw	tp, 0x8(sp)
+      b4:      	sb	ra, 0x0(tp)
+      b8:      	bne	tp, sp, 0xee4 <fail>
+      bc:      	lb	a4, 0x0(tp)
+      c0:      	bne	a4, t2, 0xee4 <fail>
+
+000000c4 <test_3>:
+      c4:      	addi	gp, zero, 0x3
+
+000000c8 <.Lpcrel_hi2>:
+      c8:      	auipc	sp, 0x2
+      cc:      	addi	sp, sp, -0xc8
+      d0:      	addi	ra, zero, -0x33
+      d4:      	sb	ra, 0x1(sp)
+      d8:      	lb	a4, 0x1(sp)
+      dc:      	sb	a4, 0x1(sp)
+      e0:      	lb	sp, 0x1(sp)
+      e4:      	addi	t2, zero, -0x33
+      e8:      	bne	sp, t2, 0xee4 <fail>
+
+000000ec <.Lpcrel_hi3>:
+      ec:      	auipc	sp, 0x2
+      f0:      	addi	sp, sp, -0xec
+      f4:      	sw	sp, 0x8(sp)
+      f8:      	lw	tp, 0x8(sp)
+      fc:      	sb	ra, 0x1(tp)
+     100:      	bne	tp, sp, 0xee4 <fail>
+     104:      	lb	a4, 0x1(tp)
+     108:      	bne	a4, t2, 0xee4 <fail>
+
+0000010c <test_4>:
+     10c:      	addi	gp, zero, 0x4
+
+00000110 <.Lpcrel_hi4>:
+     110:      	auipc	sp, 0x2
+     114:      	addi	sp, sp, -0x110
+     118:      	addi	ra, zero, -0x34
+     11c:      	sb	ra, 0x2(sp)
+     120:      	lb	a4, 0x2(sp)
+     124:      	sb	a4, 0x2(sp)
+     128:      	lb	sp, 0x2(sp)
+     12c:      	addi	t2, zero, -0x34
+     130:      	bne	sp, t2, 0xee4 <fail>
+
+00000134 <.Lpcrel_hi5>:
+     134:      	auipc	sp, 0x2
+     138:      	addi	sp, sp, -0x134
+     13c:      	sw	sp, 0x8(sp)
+     140:      	lw	tp, 0x8(sp)
+     144:      	sb	ra, 0x2(tp)
+     148:      	bne	tp, sp, 0xee4 <fail>
+     14c:      	lb	a4, 0x2(tp)
+     150:      	bne	a4, t2, 0xee4 <fail>
+
+00000154 <test_5>:
+     154:      	addi	gp, zero, 0x5
+
+00000158 <.Lpcrel_hi6>:
+     158:      	auipc	sp, 0x2
+     15c:      	addi	sp, sp, -0x158
+     160:      	addi	ra, zero, -0x44
+     164:      	sb	ra, 0x3(sp)
+     168:      	lb	a4, 0x3(sp)
+     16c:      	sb	a4, 0x3(sp)
+     170:      	lb	sp, 0x3(sp)
+     174:      	addi	t2, zero, -0x44
+     178:      	bne	sp, t2, 0xee4 <fail>
+
+0000017c <.Lpcrel_hi7>:
+     17c:      	auipc	sp, 0x2
+     180:      	addi	sp, sp, -0x17c
+     184:      	sw	sp, 0x8(sp)
+     188:      	lw	tp, 0x8(sp)
+     18c:      	sb	ra, 0x3(tp)
+     190:      	bne	tp, sp, 0xee4 <fail>
+     194:      	lb	a4, 0x3(tp)
+     198:      	bne	a4, t2, 0xee4 <fail>
+
+0000019c <test_6>:
+     19c:      	addi	gp, zero, 0x6
+
+000001a0 <.Lpcrel_hi8>:
+     1a0:      	auipc	sp, 0x2
+     1a4:      	addi	sp, sp, -0x1a0
+     1a8:      	addi	ra, zero, -0x45
+     1ac:      	sb	ra, 0x4(sp)
+     1b0:      	lb	a4, 0x4(sp)
+     1b4:      	sb	a4, 0x4(sp)
+     1b8:      	lb	sp, 0x4(sp)
+     1bc:      	addi	t2, zero, -0x45
+     1c0:      	bne	sp, t2, 0xee4 <fail>
+
+000001c4 <.Lpcrel_hi9>:
+     1c4:      	auipc	sp, 0x2
+     1c8:      	addi	sp, sp, -0x1c4
+     1cc:      	sw	sp, 0x8(sp)
+     1d0:      	lw	tp, 0x8(sp)
+     1d4:      	sb	ra, 0x4(tp)
+     1d8:      	bne	tp, sp, 0xee4 <fail>
+     1dc:      	lb	a4, 0x4(tp)
+     1e0:      	bne	a4, t2, 0xee4 <fail>
+
+000001e4 <test_7>:
+     1e4:      	addi	gp, zero, 0x7
+
+000001e8 <.Lpcrel_hi10>:
+     1e8:      	auipc	sp, 0x2
+     1ec:      	addi	sp, sp, -0x1e8
+     1f0:      	addi	ra, zero, -0x55
+     1f4:      	sb	ra, 0x5(sp)
+     1f8:      	lb	a4, 0x5(sp)
+     1fc:      	sb	a4, 0x5(sp)
+     200:      	lb	sp, 0x5(sp)
+     204:      	addi	t2, zero, -0x55
+     208:      	bne	sp, t2, 0xee4 <fail>
+
+0000020c <.Lpcrel_hi11>:
+     20c:      	auipc	sp, 0x2
+     210:      	addi	sp, sp, -0x20c
+     214:      	sw	sp, 0x8(sp)
+     218:      	lw	tp, 0x8(sp)
+     21c:      	sb	ra, 0x5(tp)
+     220:      	bne	tp, sp, 0xee4 <fail>
+     224:      	lb	a4, 0x5(tp)
+     228:      	bne	a4, t2, 0xee4 <fail>
+
+0000022c <test_8>:
+     22c:      	addi	gp, zero, 0x8
+
+00000230 <.Lpcrel_hi12>:
+     230:      	auipc	sp, 0x2
+     234:      	addi	sp, sp, -0x230
+     238:      	addi	ra, zero, 0x33
+     23c:      	sb	ra, 0x0(sp)
+     240:      	lb	a4, 0x0(sp)
+     244:      	sb	a4, 0x0(sp)
+     248:      	lb	sp, 0x0(sp)
+     24c:      	addi	t2, zero, 0x33
+     250:      	bne	sp, t2, 0xee4 <fail>
+
+00000254 <.Lpcrel_hi13>:
+     254:      	auipc	sp, 0x2
+     258:      	addi	sp, sp, -0x254
+     25c:      	sw	sp, 0x8(sp)
+     260:      	lw	tp, 0x8(sp)
+     264:      	sb	ra, 0x0(tp)
+     268:      	bne	tp, sp, 0xee4 <fail>
+     26c:      	lb	a4, 0x0(tp)
+     270:      	bne	a4, t2, 0xee4 <fail>
+
+00000274 <test_9>:
+     274:      	addi	gp, zero, 0x9
+
+00000278 <.Lpcrel_hi14>:
+     278:      	auipc	sp, 0x2
+     27c:      	addi	sp, sp, -0x278
+     280:      	addi	ra, zero, 0x23
+     284:      	sb	ra, 0x1(sp)
+     288:      	lb	a4, 0x1(sp)
+     28c:      	sb	a4, 0x1(sp)
+     290:      	lb	sp, 0x1(sp)
+     294:      	addi	t2, zero, 0x23
+     298:      	bne	sp, t2, 0xee4 <fail>
+
+0000029c <.Lpcrel_hi15>:
+     29c:      	auipc	sp, 0x2
+     2a0:      	addi	sp, sp, -0x29c
+     2a4:      	sw	sp, 0x8(sp)
+     2a8:      	lw	tp, 0x8(sp)
+     2ac:      	sb	ra, 0x1(tp)
+     2b0:      	bne	tp, sp, 0xee4 <fail>
+     2b4:      	lb	a4, 0x1(tp)
+     2b8:      	bne	a4, t2, 0xee4 <fail>
+
+000002bc <test_10>:
+     2bc:      	addi	gp, zero, 0xa
+
+000002c0 <.Lpcrel_hi16>:
+     2c0:      	auipc	sp, 0x2
+     2c4:      	addi	sp, sp, -0x2c0
+     2c8:      	addi	ra, zero, 0x22
+     2cc:      	sb	ra, 0x2(sp)
+     2d0:      	lb	a4, 0x2(sp)
+     2d4:      	sb	a4, 0x2(sp)
+     2d8:      	lb	sp, 0x2(sp)
+     2dc:      	addi	t2, zero, 0x22
+     2e0:      	bne	sp, t2, 0xee4 <fail>
+
+000002e4 <.Lpcrel_hi17>:
+     2e4:      	auipc	sp, 0x2
+     2e8:      	addi	sp, sp, -0x2e4
+     2ec:      	sw	sp, 0x8(sp)
+     2f0:      	lw	tp, 0x8(sp)
+     2f4:      	sb	ra, 0x2(tp)
+     2f8:      	bne	tp, sp, 0xee4 <fail>
+     2fc:      	lb	a4, 0x2(tp)
+     300:      	bne	a4, t2, 0xee4 <fail>
+
+00000304 <test_11>:
+     304:      	addi	gp, zero, 0xb
+
+00000308 <.Lpcrel_hi18>:
+     308:      	auipc	sp, 0x2
+     30c:      	addi	sp, sp, -0x308
+     310:      	addi	ra, zero, 0x12
+     314:      	sb	ra, 0x3(sp)
+     318:      	lb	a4, 0x3(sp)
+     31c:      	sb	a4, 0x3(sp)
+     320:      	lb	sp, 0x3(sp)
+     324:      	addi	t2, zero, 0x12
+     328:      	bne	sp, t2, 0xee4 <fail>
+
+0000032c <.Lpcrel_hi19>:
+     32c:      	auipc	sp, 0x2
+     330:      	addi	sp, sp, -0x32c
+     334:      	sw	sp, 0x8(sp)
+     338:      	lw	tp, 0x8(sp)
+     33c:      	sb	ra, 0x3(tp)
+     340:      	bne	tp, sp, 0xee4 <fail>
+     344:      	lb	a4, 0x3(tp)
+     348:      	bne	a4, t2, 0xee4 <fail>
+
+0000034c <test_12>:
+     34c:      	addi	gp, zero, 0xc
+
+00000350 <.Lpcrel_hi20>:
+     350:      	auipc	sp, 0x2
+     354:      	addi	sp, sp, -0x350
+     358:      	addi	ra, zero, 0x11
+     35c:      	sb	ra, 0x4(sp)
+     360:      	lb	a4, 0x4(sp)
+     364:      	sb	a4, 0x4(sp)
+     368:      	lb	sp, 0x4(sp)
+     36c:      	addi	t2, zero, 0x11
+     370:      	bne	sp, t2, 0xee4 <fail>
+
+00000374 <.Lpcrel_hi21>:
+     374:      	auipc	sp, 0x2
+     378:      	addi	sp, sp, -0x374
+     37c:      	sw	sp, 0x8(sp)
+     380:      	lw	tp, 0x8(sp)
+     384:      	sb	ra, 0x4(tp)
+     388:      	bne	tp, sp, 0xee4 <fail>
+     38c:      	lb	a4, 0x4(tp)
+     390:      	bne	a4, t2, 0xee4 <fail>
+
+00000394 <test_13>:
+     394:      	addi	gp, zero, 0xd
+
+00000398 <.Lpcrel_hi22>:
+     398:      	auipc	sp, 0x2
+     39c:      	addi	sp, sp, -0x398
+     3a0:      	addi	ra, zero, 0x1
+     3a4:      	sb	ra, 0x5(sp)
+     3a8:      	lb	a4, 0x5(sp)
+     3ac:      	sb	a4, 0x5(sp)
+     3b0:      	lb	sp, 0x5(sp)
+     3b4:      	addi	t2, zero, 0x1
+     3b8:      	bne	sp, t2, 0xee4 <fail>
+
+000003bc <.Lpcrel_hi23>:
+     3bc:      	auipc	sp, 0x2
+     3c0:      	addi	sp, sp, -0x3bc
+     3c4:      	sw	sp, 0x8(sp)
+     3c8:      	lw	tp, 0x8(sp)
+     3cc:      	sb	ra, 0x5(tp)
+     3d0:      	bne	tp, sp, 0xee4 <fail>
+     3d4:      	lb	a4, 0x5(tp)
+     3d8:      	bne	a4, t2, 0xee4 <fail>
+
+000003dc <test_14>:
+     3dc:      	addi	gp, zero, 0xe
+
+000003e0 <.Lpcrel_hi24>:
+     3e0:      	auipc	sp, 0x2
+     3e4:      	addi	sp, sp, -0x3e0
+     3e8:      	addi	ra, zero, 0x33
+     3ec:      	sb	ra, 0x0(sp)
+     3f0:      	lbu	a4, 0x0(sp)
+     3f4:      	sb	a4, 0x0(sp)
+     3f8:      	lbu	sp, 0x0(sp)
+     3fc:      	addi	t2, zero, 0x33
+     400:      	bne	sp, t2, 0xee4 <fail>
+
+00000404 <.Lpcrel_hi25>:
+     404:      	auipc	sp, 0x2
+     408:      	addi	sp, sp, -0x404
+     40c:      	sw	sp, 0x8(sp)
+     410:      	lw	tp, 0x8(sp)
+     414:      	sb	ra, 0x0(tp)
+     418:      	bne	tp, sp, 0xee4 <fail>
+     41c:      	lbu	a4, 0x0(tp)
+     420:      	bne	a4, t2, 0xee4 <fail>
+
+00000424 <test_15>:
+     424:      	addi	gp, zero, 0xf
+
+00000428 <.Lpcrel_hi26>:
+     428:      	auipc	sp, 0x2
+     42c:      	addi	sp, sp, -0x428
+     430:      	addi	ra, zero, 0x23
+     434:      	sb	ra, 0x1(sp)
+     438:      	lbu	a4, 0x1(sp)
+     43c:      	sb	a4, 0x1(sp)
+     440:      	lbu	sp, 0x1(sp)
+     444:      	addi	t2, zero, 0x23
+     448:      	bne	sp, t2, 0xee4 <fail>
+
+0000044c <.Lpcrel_hi27>:
+     44c:      	auipc	sp, 0x2
+     450:      	addi	sp, sp, -0x44c
+     454:      	sw	sp, 0x8(sp)
+     458:      	lw	tp, 0x8(sp)
+     45c:      	sb	ra, 0x1(tp)
+     460:      	bne	tp, sp, 0xee4 <fail>
+     464:      	lbu	a4, 0x1(tp)
+     468:      	bne	a4, t2, 0xee4 <fail>
+
+0000046c <test_16>:
+     46c:      	addi	gp, zero, 0x10
+
+00000470 <.Lpcrel_hi28>:
+     470:      	auipc	sp, 0x2
+     474:      	addi	sp, sp, -0x470
+     478:      	addi	ra, zero, 0x22
+     47c:      	sb	ra, 0x2(sp)
+     480:      	lbu	a4, 0x2(sp)
+     484:      	sb	a4, 0x2(sp)
+     488:      	lbu	sp, 0x2(sp)
+     48c:      	addi	t2, zero, 0x22
+     490:      	bne	sp, t2, 0xee4 <fail>
+
+00000494 <.Lpcrel_hi29>:
+     494:      	auipc	sp, 0x2
+     498:      	addi	sp, sp, -0x494
+     49c:      	sw	sp, 0x8(sp)
+     4a0:      	lw	tp, 0x8(sp)
+     4a4:      	sb	ra, 0x2(tp)
+     4a8:      	bne	tp, sp, 0xee4 <fail>
+     4ac:      	lbu	a4, 0x2(tp)
+     4b0:      	bne	a4, t2, 0xee4 <fail>
+
+000004b4 <test_17>:
+     4b4:      	addi	gp, zero, 0x11
+
+000004b8 <.Lpcrel_hi30>:
+     4b8:      	auipc	sp, 0x2
+     4bc:      	addi	sp, sp, -0x4b8
+     4c0:      	addi	ra, zero, 0x12
+     4c4:      	sb	ra, 0x3(sp)
+     4c8:      	lbu	a4, 0x3(sp)
+     4cc:      	sb	a4, 0x3(sp)
+     4d0:      	lbu	sp, 0x3(sp)
+     4d4:      	addi	t2, zero, 0x12
+     4d8:      	bne	sp, t2, 0xee4 <fail>
+
+000004dc <.Lpcrel_hi31>:
+     4dc:      	auipc	sp, 0x2
+     4e0:      	addi	sp, sp, -0x4dc
+     4e4:      	sw	sp, 0x8(sp)
+     4e8:      	lw	tp, 0x8(sp)
+     4ec:      	sb	ra, 0x3(tp)
+     4f0:      	bne	tp, sp, 0xee4 <fail>
+     4f4:      	lbu	a4, 0x3(tp)
+     4f8:      	bne	a4, t2, 0xee4 <fail>
+
+000004fc <test_18>:
+     4fc:      	addi	gp, zero, 0x12
+
+00000500 <.Lpcrel_hi32>:
+     500:      	auipc	sp, 0x2
+     504:      	addi	sp, sp, -0x500
+     508:      	addi	ra, zero, 0x11
+     50c:      	sb	ra, 0x4(sp)
+     510:      	lbu	a4, 0x4(sp)
+     514:      	sb	a4, 0x4(sp)
+     518:      	lbu	sp, 0x4(sp)
+     51c:      	addi	t2, zero, 0x11
+     520:      	bne	sp, t2, 0xee4 <fail>
+
+00000524 <.Lpcrel_hi33>:
+     524:      	auipc	sp, 0x2
+     528:      	addi	sp, sp, -0x524
+     52c:      	sw	sp, 0x8(sp)
+     530:      	lw	tp, 0x8(sp)
+     534:      	sb	ra, 0x4(tp)
+     538:      	bne	tp, sp, 0xee4 <fail>
+     53c:      	lbu	a4, 0x4(tp)
+     540:      	bne	a4, t2, 0xee4 <fail>
+
+00000544 <test_19>:
+     544:      	addi	gp, zero, 0x13
+
+00000548 <.Lpcrel_hi34>:
+     548:      	auipc	sp, 0x2
+     54c:      	addi	sp, sp, -0x548
+     550:      	addi	ra, zero, 0x1
+     554:      	sb	ra, 0x5(sp)
+     558:      	lbu	a4, 0x5(sp)
+     55c:      	sb	a4, 0x5(sp)
+     560:      	lbu	sp, 0x5(sp)
+     564:      	addi	t2, zero, 0x1
+     568:      	bne	sp, t2, 0xee4 <fail>
+
+0000056c <.Lpcrel_hi35>:
+     56c:      	auipc	sp, 0x2
+     570:      	addi	sp, sp, -0x56c
+     574:      	sw	sp, 0x8(sp)
+     578:      	lw	tp, 0x8(sp)
+     57c:      	sb	ra, 0x5(tp)
+     580:      	bne	tp, sp, 0xee4 <fail>
+     584:      	lbu	a4, 0x5(tp)
+     588:      	bne	a4, t2, 0xee4 <fail>
+
+0000058c <test_20>:
+     58c:      	addi	gp, zero, 0x14
+
+00000590 <.Lpcrel_hi36>:
+     590:      	auipc	sp, 0x2
+     594:      	addi	sp, sp, -0x590
+     598:      	lui	ra, 0xaabbd
+     59c:      	addi	ra, ra, -0x323
+     5a0:      	sw	ra, 0x0(sp)
+     5a4:      	lw	a4, 0x0(sp)
+     5a8:      	sw	a4, 0x0(sp)
+     5ac:      	lw	sp, 0x0(sp)
+     5b0:      	lui	t2, 0xaabbd
+     5b4:      	addi	t2, t2, -0x323
+     5b8:      	bne	sp, t2, 0xee4 <fail>
+
+000005bc <.Lpcrel_hi37>:
+     5bc:      	auipc	sp, 0x2
+     5c0:      	addi	sp, sp, -0x5bc
+     5c4:      	sw	sp, 0x8(sp)
+     5c8:      	lw	tp, 0x8(sp)
+     5cc:      	sw	ra, 0x0(tp)
+     5d0:      	bne	tp, sp, 0xee4 <fail>
+     5d4:      	lw	a4, 0x0(tp)
+     5d8:      	bne	a4, t2, 0xee4 <fail>
+
+000005dc <test_21>:
+     5dc:      	addi	gp, zero, 0x15
+
+000005e0 <.Lpcrel_hi38>:
+     5e0:      	auipc	sp, 0x2
+     5e4:      	addi	sp, sp, -0x5e0
+     5e8:      	lui	ra, 0xdaabc
+     5ec:      	addi	ra, ra, -0x333
+     5f0:      	sw	ra, 0x4(sp)
+     5f4:      	lw	a4, 0x4(sp)
+     5f8:      	sw	a4, 0x4(sp)
+     5fc:      	lw	sp, 0x4(sp)
+     600:      	lui	t2, 0xdaabc
+     604:      	addi	t2, t2, -0x333
+     608:      	bne	sp, t2, 0xee4 <fail>
+
+0000060c <.Lpcrel_hi39>:
+     60c:      	auipc	sp, 0x2
+     610:      	addi	sp, sp, -0x60c
+     614:      	sw	sp, 0x8(sp)
+     618:      	lw	tp, 0x8(sp)
+     61c:      	sw	ra, 0x4(tp)
+     620:      	bne	tp, sp, 0xee4 <fail>
+     624:      	lw	a4, 0x4(tp)
+     628:      	bne	a4, t2, 0xee4 <fail>
+
+0000062c <test_22>:
+     62c:      	addi	gp, zero, 0x16
+
+00000630 <.Lpcrel_hi40>:
+     630:      	auipc	sp, 0x2
+     634:      	addi	sp, sp, -0x630
+     638:      	lui	ra, 0xddaac
+     63c:      	addi	ra, ra, -0x434
+     640:      	sw	ra, 0x8(sp)
+     644:      	lw	a4, 0x8(sp)
+     648:      	sw	a4, 0x8(sp)
+     64c:      	lw	sp, 0x8(sp)
+     650:      	lui	t2, 0xddaac
+     654:      	addi	t2, t2, -0x434
+     658:      	bne	sp, t2, 0xee4 <fail>
+
+0000065c <.Lpcrel_hi41>:
+     65c:      	auipc	sp, 0x2
+     660:      	addi	sp, sp, -0x65c
+     664:      	sw	sp, 0x8(sp)
+     668:      	lw	tp, 0x8(sp)
+     66c:      	sw	ra, 0x8(tp)
+     670:      	bne	tp, sp, 0xee4 <fail>
+     674:      	lw	a4, 0x8(tp)
+     678:      	bne	a4, t2, 0xee4 <fail>
+
+0000067c <test_23>:
+     67c:      	addi	gp, zero, 0x17
+
+00000680 <.Lpcrel_hi42>:
+     680:      	auipc	sp, 0x2
+     684:      	addi	sp, sp, -0x680
+     688:      	lui	ra, 0xcddab
+     68c:      	addi	ra, ra, -0x444
+     690:      	sw	ra, 0xc(sp)
+     694:      	lw	a4, 0xc(sp)
+     698:      	sw	a4, 0xc(sp)
+     69c:      	lw	sp, 0xc(sp)
+     6a0:      	lui	t2, 0xcddab
+     6a4:      	addi	t2, t2, -0x444
+     6a8:      	bne	sp, t2, 0xee4 <fail>
+
+000006ac <.Lpcrel_hi43>:
+     6ac:      	auipc	sp, 0x2
+     6b0:      	addi	sp, sp, -0x6ac
+     6b4:      	sw	sp, 0x8(sp)
+     6b8:      	lw	tp, 0x8(sp)
+     6bc:      	sw	ra, 0xc(tp)
+     6c0:      	bne	tp, sp, 0xee4 <fail>
+     6c4:      	lw	a4, 0xc(tp)
+     6c8:      	bne	a4, t2, 0xee4 <fail>
+
+000006cc <test_24>:
+     6cc:      	addi	gp, zero, 0x18
+
+000006d0 <.Lpcrel_hi44>:
+     6d0:      	auipc	sp, 0x2
+     6d4:      	addi	sp, sp, -0x6d0
+     6d8:      	lui	ra, 0xccddb
+     6dc:      	addi	ra, ra, -0x545
+     6e0:      	sw	ra, 0x10(sp)
+     6e4:      	lw	a4, 0x10(sp)
+     6e8:      	sw	a4, 0x10(sp)
+     6ec:      	lw	sp, 0x10(sp)
+     6f0:      	lui	t2, 0xccddb
+     6f4:      	addi	t2, t2, -0x545
+     6f8:      	bne	sp, t2, 0xee4 <fail>
+
+000006fc <.Lpcrel_hi45>:
+     6fc:      	auipc	sp, 0x2
+     700:      	addi	sp, sp, -0x6fc
+     704:      	sw	sp, 0x8(sp)
+     708:      	lw	tp, 0x8(sp)
+     70c:      	sw	ra, 0x10(tp)
+     710:      	bne	tp, sp, 0xee4 <fail>
+     714:      	lw	a4, 0x10(tp)
+     718:      	bne	a4, t2, 0xee4 <fail>
+
+0000071c <test_25>:
+     71c:      	addi	gp, zero, 0x19
+
+00000720 <.Lpcrel_hi46>:
+     720:      	auipc	sp, 0x2
+     724:      	addi	sp, sp, -0x720
+     728:      	lui	ra, 0xbccde
+     72c:      	addi	ra, ra, -0x555
+     730:      	sw	ra, 0x14(sp)
+     734:      	lw	a4, 0x14(sp)
+     738:      	sw	a4, 0x14(sp)
+     73c:      	lw	sp, 0x14(sp)
+     740:      	lui	t2, 0xbccde
+     744:      	addi	t2, t2, -0x555
+     748:      	bne	sp, t2, 0xee4 <fail>
+
+0000074c <.Lpcrel_hi47>:
+     74c:      	auipc	sp, 0x2
+     750:      	addi	sp, sp, -0x74c
+     754:      	sw	sp, 0x8(sp)
+     758:      	lw	tp, 0x8(sp)
+     75c:      	sw	ra, 0x14(tp)
+     760:      	bne	tp, sp, 0xee4 <fail>
+     764:      	lw	a4, 0x14(tp)
+     768:      	bne	a4, t2, 0xee4 <fail>
+
+0000076c <test_26>:
+     76c:      	addi	gp, zero, 0x1a
+
+00000770 <.Lpcrel_hi48>:
+     770:      	auipc	sp, 0x2
+     774:      	addi	sp, sp, -0x770
+     778:      	lui	ra, 0x112
+     77c:      	addi	ra, ra, 0x233
+     780:      	sw	ra, 0x0(sp)
+     784:      	lw	a4, 0x0(sp)
+     788:      	sw	a4, 0x0(sp)
+     78c:      	lw	sp, 0x0(sp)
+     790:      	lui	t2, 0x112
+     794:      	addi	t2, t2, 0x233
+     798:      	bne	sp, t2, 0xee4 <fail>
+
+0000079c <.Lpcrel_hi49>:
+     79c:      	auipc	sp, 0x2
+     7a0:      	addi	sp, sp, -0x79c
+     7a4:      	sw	sp, 0x8(sp)
+     7a8:      	lw	tp, 0x8(sp)
+     7ac:      	sw	ra, 0x0(tp)
+     7b0:      	bne	tp, sp, 0xee4 <fail>
+     7b4:      	lw	a4, 0x0(tp)
+     7b8:      	bne	a4, t2, 0xee4 <fail>
+
+000007bc <test_27>:
+     7bc:      	addi	gp, zero, 0x1b
+
+000007c0 <.Lpcrel_hi50>:
+     7c0:      	auipc	sp, 0x2
+     7c4:      	addi	sp, sp, -0x7c0
+     7c8:      	lui	ra, 0x30011
+     7cc:      	addi	ra, ra, 0x223
+     7d0:      	sw	ra, 0x4(sp)
+     7d4:      	lw	a4, 0x4(sp)
+     7d8:      	sw	a4, 0x4(sp)
+     7dc:      	lw	sp, 0x4(sp)
+     7e0:      	lui	t2, 0x30011
+     7e4:      	addi	t2, t2, 0x223
+     7e8:      	bne	sp, t2, 0xee4 <fail>
+
+000007ec <.Lpcrel_hi51>:
+     7ec:      	auipc	sp, 0x2
+     7f0:      	addi	sp, sp, -0x7ec
+     7f4:      	sw	sp, 0x8(sp)
+     7f8:      	lw	tp, 0x8(sp)
+     7fc:      	sw	ra, 0x4(tp)
+     800:      	bne	tp, sp, 0xee4 <fail>
+     804:      	lw	a4, 0x4(tp)
+     808:      	bne	a4, t2, 0xee4 <fail>
+
+0000080c <test_28>:
+     80c:      	addi	gp, zero, 0x1c
+
+00000810 <.Lpcrel_hi52>:
+     810:      	auipc	sp, 0x1
+     814:      	addi	sp, sp, 0x7f0
+     818:      	lui	ra, 0x33001
+     81c:      	addi	ra, ra, 0x122
+     820:      	sw	ra, 0x8(sp)
+     824:      	lw	a4, 0x8(sp)
+     828:      	sw	a4, 0x8(sp)
+     82c:      	lw	sp, 0x8(sp)
+     830:      	lui	t2, 0x33001
+     834:      	addi	t2, t2, 0x122
+     838:      	bne	sp, t2, 0xee4 <fail>
+
+0000083c <.Lpcrel_hi53>:
+     83c:      	auipc	sp, 0x1
+     840:      	addi	sp, sp, 0x7c4
+     844:      	sw	sp, 0x8(sp)
+     848:      	lw	tp, 0x8(sp)
+     84c:      	sw	ra, 0x8(tp)
+     850:      	bne	tp, sp, 0xee4 <fail>
+     854:      	lw	a4, 0x8(tp)
+     858:      	bne	a4, t2, 0xee4 <fail>
+
+0000085c <test_29>:
+     85c:      	addi	gp, zero, 0x1d
+
+00000860 <.Lpcrel_hi54>:
+     860:      	auipc	sp, 0x1
+     864:      	addi	sp, sp, 0x7a0
+     868:      	lui	ra, 0x23300
+     86c:      	addi	ra, ra, 0x112
+     870:      	sw	ra, 0xc(sp)
+     874:      	lw	a4, 0xc(sp)
+     878:      	sw	a4, 0xc(sp)
+     87c:      	lw	sp, 0xc(sp)
+     880:      	lui	t2, 0x23300
+     884:      	addi	t2, t2, 0x112
+     888:      	bne	sp, t2, 0xee4 <fail>
+
+0000088c <.Lpcrel_hi55>:
+     88c:      	auipc	sp, 0x1
+     890:      	addi	sp, sp, 0x774
+     894:      	sw	sp, 0x8(sp)
+     898:      	lw	tp, 0x8(sp)
+     89c:      	sw	ra, 0xc(tp)
+     8a0:      	bne	tp, sp, 0xee4 <fail>
+     8a4:      	lw	a4, 0xc(tp)
+     8a8:      	bne	a4, t2, 0xee4 <fail>
+
+000008ac <test_30>:
+     8ac:      	addi	gp, zero, 0x1e
+
+000008b0 <.Lpcrel_hi56>:
+     8b0:      	auipc	sp, 0x1
+     8b4:      	addi	sp, sp, 0x750
+     8b8:      	lui	ra, 0x22330
+     8bc:      	addi	ra, ra, 0x11
+     8c0:      	sw	ra, 0x10(sp)
+     8c4:      	lw	a4, 0x10(sp)
+     8c8:      	sw	a4, 0x10(sp)
+     8cc:      	lw	sp, 0x10(sp)
+     8d0:      	lui	t2, 0x22330
+     8d4:      	addi	t2, t2, 0x11
+     8d8:      	bne	sp, t2, 0xee4 <fail>
+
+000008dc <.Lpcrel_hi57>:
+     8dc:      	auipc	sp, 0x1
+     8e0:      	addi	sp, sp, 0x724
+     8e4:      	sw	sp, 0x8(sp)
+     8e8:      	lw	tp, 0x8(sp)
+     8ec:      	sw	ra, 0x10(tp)
+     8f0:      	bne	tp, sp, 0xee4 <fail>
+     8f4:      	lw	a4, 0x10(tp)
+     8f8:      	bne	a4, t2, 0xee4 <fail>
+
+000008fc <test_31>:
+     8fc:      	addi	gp, zero, 0x1f
+
+00000900 <.Lpcrel_hi58>:
+     900:      	auipc	sp, 0x1
+     904:      	addi	sp, sp, 0x700
+     908:      	lui	ra, 0x12233
+     90c:      	addi	ra, ra, 0x1
+     910:      	sw	ra, 0x14(sp)
+     914:      	lw	a4, 0x14(sp)
+     918:      	sw	a4, 0x14(sp)
+     91c:      	lw	sp, 0x14(sp)
+     920:      	lui	t2, 0x12233
+     924:      	addi	t2, t2, 0x1
+     928:      	bne	sp, t2, 0xee4 <fail>
+
+0000092c <.Lpcrel_hi59>:
+     92c:      	auipc	sp, 0x1
+     930:      	addi	sp, sp, 0x6d4
+     934:      	sw	sp, 0x8(sp)
+     938:      	lw	tp, 0x8(sp)
+     93c:      	sw	ra, 0x14(tp)
+     940:      	bne	tp, sp, 0xee4 <fail>
+     944:      	lw	a4, 0x14(tp)
+     948:      	bne	a4, t2, 0xee4 <fail>
+
+0000094c <test_32>:
+     94c:      	addi	gp, zero, 0x20
+
+00000950 <.Lpcrel_hi60>:
+     950:      	auipc	sp, 0x1
+     954:      	addi	sp, sp, 0x6b0
+     958:      	lui	ra, 0xffffd
+     95c:      	addi	ra, ra, -0x323
+     960:      	sh	ra, 0x0(sp)
+     964:      	lh	a4, 0x0(sp)
+     968:      	sh	a4, 0x0(sp)
+     96c:      	lh	sp, 0x0(sp)
+     970:      	lui	t2, 0xffffd
+     974:      	addi	t2, t2, -0x323
+     978:      	bne	sp, t2, 0xee4 <fail>
+
+0000097c <.Lpcrel_hi61>:
+     97c:      	auipc	sp, 0x1
+     980:      	addi	sp, sp, 0x684
+     984:      	sw	sp, 0x8(sp)
+     988:      	lw	tp, 0x8(sp)
+     98c:      	sh	ra, 0x0(tp)
+     990:      	bne	tp, sp, 0xee4 <fail>
+     994:      	lh	a4, 0x0(tp)
+     998:      	bne	a4, t2, 0xee4 <fail>
+
+0000099c <test_33>:
+     99c:      	addi	gp, zero, 0x21
+
+000009a0 <.Lpcrel_hi62>:
+     9a0:      	auipc	sp, 0x1
+     9a4:      	addi	sp, sp, 0x660
+     9a8:      	lui	ra, 0xffffc
+     9ac:      	addi	ra, ra, -0x333
+     9b0:      	sh	ra, 0x2(sp)
+     9b4:      	lh	a4, 0x2(sp)
+     9b8:      	sh	a4, 0x2(sp)
+     9bc:      	lh	sp, 0x2(sp)
+     9c0:      	lui	t2, 0xffffc
+     9c4:      	addi	t2, t2, -0x333
+     9c8:      	bne	sp, t2, 0xee4 <fail>
+
+000009cc <.Lpcrel_hi63>:
+     9cc:      	auipc	sp, 0x1
+     9d0:      	addi	sp, sp, 0x634
+     9d4:      	sw	sp, 0x8(sp)
+     9d8:      	lw	tp, 0x8(sp)
+     9dc:      	sh	ra, 0x2(tp)
+     9e0:      	bne	tp, sp, 0xee4 <fail>
+     9e4:      	lh	a4, 0x2(tp)
+     9e8:      	bne	a4, t2, 0xee4 <fail>
+
+000009ec <test_34>:
+     9ec:      	addi	gp, zero, 0x22
+
+000009f0 <.Lpcrel_hi64>:
+     9f0:      	auipc	sp, 0x1
+     9f4:      	addi	sp, sp, 0x610
+     9f8:      	lui	ra, 0xffffc
+     9fc:      	addi	ra, ra, -0x434
+     a00:      	sh	ra, 0x4(sp)
+     a04:      	lh	a4, 0x4(sp)
+     a08:      	sh	a4, 0x4(sp)
+     a0c:      	lh	sp, 0x4(sp)
+     a10:      	lui	t2, 0xffffc
+     a14:      	addi	t2, t2, -0x434
+     a18:      	bne	sp, t2, 0xee4 <fail>
+
+00000a1c <.Lpcrel_hi65>:
+     a1c:      	auipc	sp, 0x1
+     a20:      	addi	sp, sp, 0x5e4
+     a24:      	sw	sp, 0x8(sp)
+     a28:      	lw	tp, 0x8(sp)
+     a2c:      	sh	ra, 0x4(tp)
+     a30:      	bne	tp, sp, 0xee4 <fail>
+     a34:      	lh	a4, 0x4(tp)
+     a38:      	bne	a4, t2, 0xee4 <fail>
+
+00000a3c <test_35>:
+     a3c:      	addi	gp, zero, 0x23
+
+00000a40 <.Lpcrel_hi66>:
+     a40:      	auipc	sp, 0x1
+     a44:      	addi	sp, sp, 0x5c0
+     a48:      	lui	ra, 0xffffb
+     a4c:      	addi	ra, ra, -0x444
+     a50:      	sh	ra, 0x6(sp)
+     a54:      	lh	a4, 0x6(sp)
+     a58:      	sh	a4, 0x6(sp)
+     a5c:      	lh	sp, 0x6(sp)
+     a60:      	lui	t2, 0xffffb
+     a64:      	addi	t2, t2, -0x444
+     a68:      	bne	sp, t2, 0xee4 <fail>
+
+00000a6c <.Lpcrel_hi67>:
+     a6c:      	auipc	sp, 0x1
+     a70:      	addi	sp, sp, 0x594
+     a74:      	sw	sp, 0x8(sp)
+     a78:      	lw	tp, 0x8(sp)
+     a7c:      	sh	ra, 0x6(tp)
+     a80:      	bne	tp, sp, 0xee4 <fail>
+     a84:      	lh	a4, 0x6(tp)
+     a88:      	bne	a4, t2, 0xee4 <fail>
+
+00000a8c <test_36>:
+     a8c:      	addi	gp, zero, 0x24
+
+00000a90 <.Lpcrel_hi68>:
+     a90:      	auipc	sp, 0x1
+     a94:      	addi	sp, sp, 0x570
+     a98:      	lui	ra, 0xffffb
+     a9c:      	addi	ra, ra, -0x545
+     aa0:      	sh	ra, 0x8(sp)
+     aa4:      	lh	a4, 0x8(sp)
+     aa8:      	sh	a4, 0x8(sp)
+     aac:      	lh	sp, 0x8(sp)
+     ab0:      	lui	t2, 0xffffb
+     ab4:      	addi	t2, t2, -0x545
+     ab8:      	bne	sp, t2, 0xee4 <fail>
+
+00000abc <.Lpcrel_hi69>:
+     abc:      	auipc	sp, 0x1
+     ac0:      	addi	sp, sp, 0x544
+     ac4:      	sw	sp, 0x8(sp)
+     ac8:      	lw	tp, 0x8(sp)
+     acc:      	sh	ra, 0x8(tp)
+     ad0:      	bne	tp, sp, 0xee4 <fail>
+     ad4:      	lh	a4, 0x8(tp)
+     ad8:      	bne	a4, t2, 0xee4 <fail>
+
+00000adc <test_37>:
+     adc:      	addi	gp, zero, 0x25
+
+00000ae0 <.Lpcrel_hi70>:
+     ae0:      	auipc	sp, 0x1
+     ae4:      	addi	sp, sp, 0x520
+     ae8:      	lui	ra, 0xffffe
+     aec:      	addi	ra, ra, -0x555
+     af0:      	sh	ra, 0xa(sp)
+     af4:      	lh	a4, 0xa(sp)
+     af8:      	sh	a4, 0xa(sp)
+     afc:      	lh	sp, 0xa(sp)
+     b00:      	lui	t2, 0xffffe
+     b04:      	addi	t2, t2, -0x555
+     b08:      	bne	sp, t2, 0xee4 <fail>
+
+00000b0c <.Lpcrel_hi71>:
+     b0c:      	auipc	sp, 0x1
+     b10:      	addi	sp, sp, 0x4f4
+     b14:      	sw	sp, 0x8(sp)
+     b18:      	lw	tp, 0x8(sp)
+     b1c:      	sh	ra, 0xa(tp)
+     b20:      	bne	tp, sp, 0xee4 <fail>
+     b24:      	lh	a4, 0xa(tp)
+     b28:      	bne	a4, t2, 0xee4 <fail>
+
+00000b2c <test_38>:
+     b2c:      	addi	gp, zero, 0x26
+
+00000b30 <.Lpcrel_hi72>:
+     b30:      	auipc	sp, 0x1
+     b34:      	addi	sp, sp, 0x4d0
+     b38:      	lui	ra, 0x2
+     b3c:      	addi	ra, ra, 0x233
+     b40:      	sh	ra, 0x0(sp)
+     b44:      	lh	a4, 0x0(sp)
+     b48:      	sh	a4, 0x0(sp)
+     b4c:      	lh	sp, 0x0(sp)
+     b50:      	lui	t2, 0x2
+     b54:      	addi	t2, t2, 0x233
+     b58:      	bne	sp, t2, 0xee4 <fail>
+
+00000b5c <.Lpcrel_hi73>:
+     b5c:      	auipc	sp, 0x1
+     b60:      	addi	sp, sp, 0x4a4
+     b64:      	sw	sp, 0x8(sp)
+     b68:      	lw	tp, 0x8(sp)
+     b6c:      	sh	ra, 0x0(tp)
+     b70:      	bne	tp, sp, 0xee4 <fail>
+     b74:      	lh	a4, 0x0(tp)
+     b78:      	bne	a4, t2, 0xee4 <fail>
+
+00000b7c <test_39>:
+     b7c:      	addi	gp, zero, 0x27
+
+00000b80 <.Lpcrel_hi74>:
+     b80:      	auipc	sp, 0x1
+     b84:      	addi	sp, sp, 0x480
+     b88:      	lui	ra, 0x1
+     b8c:      	addi	ra, ra, 0x223
+     b90:      	sh	ra, 0x2(sp)
+     b94:      	lh	a4, 0x2(sp)
+     b98:      	sh	a4, 0x2(sp)
+     b9c:      	lh	sp, 0x2(sp)
+     ba0:      	lui	t2, 0x1
+     ba4:      	addi	t2, t2, 0x223
+     ba8:      	bne	sp, t2, 0xee4 <fail>
+
+00000bac <.Lpcrel_hi75>:
+     bac:      	auipc	sp, 0x1
+     bb0:      	addi	sp, sp, 0x454
+     bb4:      	sw	sp, 0x8(sp)
+     bb8:      	lw	tp, 0x8(sp)
+     bbc:      	sh	ra, 0x2(tp)
+     bc0:      	bne	tp, sp, 0xee4 <fail>
+     bc4:      	lh	a4, 0x2(tp)
+     bc8:      	bne	a4, t2, 0xee4 <fail>
+
+00000bcc <test_40>:
+     bcc:      	addi	gp, zero, 0x28
+
+00000bd0 <.Lpcrel_hi76>:
+     bd0:      	auipc	sp, 0x1
+     bd4:      	addi	sp, sp, 0x430
+     bd8:      	lui	ra, 0x1
+     bdc:      	addi	ra, ra, 0x122
+     be0:      	sh	ra, 0x4(sp)
+     be4:      	lh	a4, 0x4(sp)
+     be8:      	sh	a4, 0x4(sp)
+     bec:      	lh	sp, 0x4(sp)
+     bf0:      	lui	t2, 0x1
+     bf4:      	addi	t2, t2, 0x122
+     bf8:      	bne	sp, t2, 0xee4 <fail>
+
+00000bfc <.Lpcrel_hi77>:
+     bfc:      	auipc	sp, 0x1
+     c00:      	addi	sp, sp, 0x404
+     c04:      	sw	sp, 0x8(sp)
+     c08:      	lw	tp, 0x8(sp)
+     c0c:      	sh	ra, 0x4(tp)
+     c10:      	bne	tp, sp, 0xee4 <fail>
+     c14:      	lh	a4, 0x4(tp)
+     c18:      	bne	a4, t2, 0xee4 <fail>
+
+00000c1c <test_41>:
+     c1c:      	addi	gp, zero, 0x29
+
+00000c20 <.Lpcrel_hi78>:
+     c20:      	auipc	sp, 0x1
+     c24:      	addi	sp, sp, 0x3e0
+     c28:      	addi	ra, zero, 0x112
+     c2c:      	sh	ra, 0x6(sp)
+     c30:      	lh	a4, 0x6(sp)
+     c34:      	sh	a4, 0x6(sp)
+     c38:      	lh	sp, 0x6(sp)
+     c3c:      	addi	t2, zero, 0x112
+     c40:      	bne	sp, t2, 0xee4 <fail>
+
+00000c44 <.Lpcrel_hi79>:
+     c44:      	auipc	sp, 0x1
+     c48:      	addi	sp, sp, 0x3bc
+     c4c:      	sw	sp, 0x8(sp)
+     c50:      	lw	tp, 0x8(sp)
+     c54:      	sh	ra, 0x6(tp)
+     c58:      	bne	tp, sp, 0xee4 <fail>
+     c5c:      	lh	a4, 0x6(tp)
+     c60:      	bne	a4, t2, 0xee4 <fail>
+
+00000c64 <test_42>:
+     c64:      	addi	gp, zero, 0x2a
+
+00000c68 <.Lpcrel_hi80>:
+     c68:      	auipc	sp, 0x1
+     c6c:      	addi	sp, sp, 0x398
+     c70:      	addi	ra, zero, 0x11
+     c74:      	sh	ra, 0x8(sp)
+     c78:      	lh	a4, 0x8(sp)
+     c7c:      	sh	a4, 0x8(sp)
+     c80:      	lh	sp, 0x8(sp)
+     c84:      	addi	t2, zero, 0x11
+     c88:      	bne	sp, t2, 0xee4 <fail>
+
+00000c8c <.Lpcrel_hi81>:
+     c8c:      	auipc	sp, 0x1
+     c90:      	addi	sp, sp, 0x374
+     c94:      	sw	sp, 0x8(sp)
+     c98:      	lw	tp, 0x8(sp)
+     c9c:      	sh	ra, 0x8(tp)
+     ca0:      	bne	tp, sp, 0xee4 <fail>
+     ca4:      	lh	a4, 0x8(tp)
+     ca8:      	bne	a4, t2, 0xee4 <fail>
+
+00000cac <test_43>:
+     cac:      	addi	gp, zero, 0x2b
+
+00000cb0 <.Lpcrel_hi82>:
+     cb0:      	auipc	sp, 0x1
+     cb4:      	addi	sp, sp, 0x350
+     cb8:      	lui	ra, 0x3
+     cbc:      	addi	ra, ra, 0x1
+     cc0:      	sh	ra, 0xa(sp)
+     cc4:      	lh	a4, 0xa(sp)
+     cc8:      	sh	a4, 0xa(sp)
+     ccc:      	lh	sp, 0xa(sp)
+     cd0:      	lui	t2, 0x3
+     cd4:      	addi	t2, t2, 0x1
+     cd8:      	bne	sp, t2, 0xee4 <fail>
+
+00000cdc <.Lpcrel_hi83>:
+     cdc:      	auipc	sp, 0x1
+     ce0:      	addi	sp, sp, 0x324
+     ce4:      	sw	sp, 0x8(sp)
+     ce8:      	lw	tp, 0x8(sp)
+     cec:      	sh	ra, 0xa(tp)
+     cf0:      	bne	tp, sp, 0xee4 <fail>
+     cf4:      	lh	a4, 0xa(tp)
+     cf8:      	bne	a4, t2, 0xee4 <fail>
+
+00000cfc <test_44>:
+     cfc:      	addi	gp, zero, 0x2c
+
+00000d00 <.Lpcrel_hi84>:
+     d00:      	auipc	sp, 0x1
+     d04:      	addi	sp, sp, 0x300
+     d08:      	lui	ra, 0x2
+     d0c:      	addi	ra, ra, 0x233
+     d10:      	sh	ra, 0x0(sp)
+     d14:      	lhu	a4, 0x0(sp)
+     d18:      	sh	a4, 0x0(sp)
+     d1c:      	lhu	sp, 0x0(sp)
+     d20:      	lui	t2, 0x2
+     d24:      	addi	t2, t2, 0x233
+     d28:      	bne	sp, t2, 0xee4 <fail>
+
+00000d2c <.Lpcrel_hi85>:
+     d2c:      	auipc	sp, 0x1
+     d30:      	addi	sp, sp, 0x2d4
+     d34:      	sw	sp, 0x8(sp)
+     d38:      	lw	tp, 0x8(sp)
+     d3c:      	sh	ra, 0x0(tp)
+     d40:      	bne	tp, sp, 0xee4 <fail>
+     d44:      	lhu	a4, 0x0(tp)
+     d48:      	bne	a4, t2, 0xee4 <fail>
+
+00000d4c <test_45>:
+     d4c:      	addi	gp, zero, 0x2d
+
+00000d50 <.Lpcrel_hi86>:
+     d50:      	auipc	sp, 0x1
+     d54:      	addi	sp, sp, 0x2b0
+     d58:      	lui	ra, 0x1
+     d5c:      	addi	ra, ra, 0x223
+     d60:      	sh	ra, 0x2(sp)
+     d64:      	lhu	a4, 0x2(sp)
+     d68:      	sh	a4, 0x2(sp)
+     d6c:      	lhu	sp, 0x2(sp)
+     d70:      	lui	t2, 0x1
+     d74:      	addi	t2, t2, 0x223
+     d78:      	bne	sp, t2, 0xee4 <fail>
+
+00000d7c <.Lpcrel_hi87>:
+     d7c:      	auipc	sp, 0x1
+     d80:      	addi	sp, sp, 0x284
+     d84:      	sw	sp, 0x8(sp)
+     d88:      	lw	tp, 0x8(sp)
+     d8c:      	sh	ra, 0x2(tp)
+     d90:      	bne	tp, sp, 0xee4 <fail>
+     d94:      	lhu	a4, 0x2(tp)
+     d98:      	bne	a4, t2, 0xee4 <fail>
+
+00000d9c <test_46>:
+     d9c:      	addi	gp, zero, 0x2e
+
+00000da0 <.Lpcrel_hi88>:
+     da0:      	auipc	sp, 0x1
+     da4:      	addi	sp, sp, 0x260
+     da8:      	lui	ra, 0x1
+     dac:      	addi	ra, ra, 0x122
+     db0:      	sh	ra, 0x4(sp)
+     db4:      	lhu	a4, 0x4(sp)
+     db8:      	sh	a4, 0x4(sp)
+     dbc:      	lhu	sp, 0x4(sp)
+     dc0:      	lui	t2, 0x1
+     dc4:      	addi	t2, t2, 0x122
+     dc8:      	bne	sp, t2, 0xee4 <fail>
+
+00000dcc <.Lpcrel_hi89>:
+     dcc:      	auipc	sp, 0x1
+     dd0:      	addi	sp, sp, 0x234
+     dd4:      	sw	sp, 0x8(sp)
+     dd8:      	lw	tp, 0x8(sp)
+     ddc:      	sh	ra, 0x4(tp)
+     de0:      	bne	tp, sp, 0xee4 <fail>
+     de4:      	lhu	a4, 0x4(tp)
+     de8:      	bne	a4, t2, 0xee4 <fail>
+
+00000dec <test_47>:
+     dec:      	addi	gp, zero, 0x2f
+
+00000df0 <.Lpcrel_hi90>:
+     df0:      	auipc	sp, 0x1
+     df4:      	addi	sp, sp, 0x210
+     df8:      	addi	ra, zero, 0x112
+     dfc:      	sh	ra, 0x6(sp)
+     e00:      	lhu	a4, 0x6(sp)
+     e04:      	sh	a4, 0x6(sp)
+     e08:      	lhu	sp, 0x6(sp)
+     e0c:      	addi	t2, zero, 0x112
+     e10:      	bne	sp, t2, 0xee4 <fail>
+
+00000e14 <.Lpcrel_hi91>:
+     e14:      	auipc	sp, 0x1
+     e18:      	addi	sp, sp, 0x1ec
+     e1c:      	sw	sp, 0x8(sp)
+     e20:      	lw	tp, 0x8(sp)
+     e24:      	sh	ra, 0x6(tp)
+     e28:      	bne	tp, sp, 0xee4 <fail>
+     e2c:      	lhu	a4, 0x6(tp)
+     e30:      	bne	a4, t2, 0xee4 <fail>
+
+00000e34 <test_48>:
+     e34:      	addi	gp, zero, 0x30
+
+00000e38 <.Lpcrel_hi92>:
+     e38:      	auipc	sp, 0x1
+     e3c:      	addi	sp, sp, 0x1c8
+     e40:      	addi	ra, zero, 0x11
+     e44:      	sh	ra, 0x8(sp)
+     e48:      	lhu	a4, 0x8(sp)
+     e4c:      	sh	a4, 0x8(sp)
+     e50:      	lhu	sp, 0x8(sp)
+     e54:      	addi	t2, zero, 0x11
+     e58:      	bne	sp, t2, 0xee4 <fail>
+
+00000e5c <.Lpcrel_hi93>:
+     e5c:      	auipc	sp, 0x1
+     e60:      	addi	sp, sp, 0x1a4
+     e64:      	sw	sp, 0x8(sp)
+     e68:      	lw	tp, 0x8(sp)
+     e6c:      	sh	ra, 0x8(tp)
+     e70:      	bne	tp, sp, 0xee4 <fail>
+     e74:      	lhu	a4, 0x8(tp)
+     e78:      	bne	a4, t2, 0xee4 <fail>
+
+00000e7c <test_49>:
+     e7c:      	addi	gp, zero, 0x31
+
+00000e80 <.Lpcrel_hi94>:
+     e80:      	auipc	sp, 0x1
+     e84:      	addi	sp, sp, 0x180
+     e88:      	lui	ra, 0x3
+     e8c:      	addi	ra, ra, 0x1
+     e90:      	sh	ra, 0xa(sp)
+     e94:      	lhu	a4, 0xa(sp)
+     e98:      	sh	a4, 0xa(sp)
+     e9c:      	lhu	sp, 0xa(sp)
+     ea0:      	lui	t2, 0x3
+     ea4:      	addi	t2, t2, 0x1
+     ea8:      	bne	sp, t2, 0xee4 <fail>
+
+00000eac <.Lpcrel_hi95>:
+     eac:      	auipc	sp, 0x1
+     eb0:      	addi	sp, sp, 0x154
+     eb4:      	sw	sp, 0x8(sp)
+     eb8:      	lw	tp, 0x8(sp)
+     ebc:      	sh	ra, 0xa(tp)
+     ec0:      	bne	tp, sp, 0xee4 <fail>
+     ec4:      	lhu	a4, 0xa(tp)
+     ec8:      	bne	a4, t2, 0xee4 <fail>
+     ecc:      	addi	a0, zero, 0xef
+
+00000ed0 <.Lpcrel_hi96>:
+     ed0:      	auipc	a1, 0x1
+     ed4:      	addi	a1, a1, 0x130
+     ed8:      	sb	a0, 0x3(a1)
+     edc:      	lb	a2, 0x3(a1)
+     ee0:      	bne	zero, gp, 0xef8 <pass>
+
+00000ee4 <fail>:
+     ee4:      	fence	iorw, iorw
+     ee8:      	slli	t6, gp, 0x1
+     eec:      	ori	t6, t6, 0x1
+     ef0:      	sw	t6, 0x7f0(zero)
+     ef4:      	jal	zero, 0xef4 <fail+0x10>
+
+00000ef8 <pass>:
+     ef8:      	fence	iorw, iorw
+     efc:      	addi	t6, zero, 0x1
+     f00:      	sw	t6, 0x7f0(zero)
+     f04:      	jal	zero, 0xf04 <pass+0xc>
+     f08:      	jal	zero, 0xf08 <pass+0x10>

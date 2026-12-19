@@ -1,0 +1,267 @@
+
+rv32ui-srli.elf:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+00000000 <_start>:
+       0:      	addi	ra, zero, 0x0
+       4:      	addi	sp, zero, 0x0
+       8:      	addi	gp, zero, 0x0
+       c:      	addi	tp, zero, 0x0
+      10:      	addi	t0, zero, 0x0
+      14:      	addi	t1, zero, 0x0
+      18:      	addi	t2, zero, 0x0
+      1c:      	addi	s0, zero, 0x0
+      20:      	addi	s1, zero, 0x0
+      24:      	addi	a0, zero, 0x0
+      28:      	addi	a1, zero, 0x0
+      2c:      	addi	a2, zero, 0x0
+      30:      	addi	a3, zero, 0x0
+      34:      	addi	a4, zero, 0x0
+      38:      	addi	a5, zero, 0x0
+      3c:      	addi	a6, zero, 0x0
+      40:      	addi	a7, zero, 0x0
+      44:      	addi	s2, zero, 0x0
+      48:      	addi	s3, zero, 0x0
+      4c:      	addi	s4, zero, 0x0
+      50:      	addi	s5, zero, 0x0
+      54:      	addi	s6, zero, 0x0
+      58:      	addi	s7, zero, 0x0
+      5c:      	addi	s8, zero, 0x0
+      60:      	addi	s9, zero, 0x0
+      64:      	addi	s10, zero, 0x0
+      68:      	addi	s11, zero, 0x0
+      6c:      	addi	t3, zero, 0x0
+      70:      	addi	t4, zero, 0x0
+      74:      	addi	t5, zero, 0x0
+      78:      	addi	t6, zero, 0x0
+
+0000007c <test_2>:
+      7c:      	addi	gp, zero, 0x2
+      80:      	lui	a3, 0x80000
+      84:      	srli	a4, a3, 0x0
+      88:      	lui	t2, 0x80000
+      8c:      	bne	a4, t2, 0x31c <fail>
+
+00000090 <test_3>:
+      90:      	addi	gp, zero, 0x3
+      94:      	lui	a3, 0x80000
+      98:      	srli	a4, a3, 0x1
+      9c:      	lui	t2, 0x40000
+      a0:      	bne	a4, t2, 0x31c <fail>
+
+000000a4 <test_4>:
+      a4:      	addi	gp, zero, 0x4
+      a8:      	lui	a3, 0x80000
+      ac:      	srli	a4, a3, 0x7
+      b0:      	lui	t2, 0x1000
+      b4:      	bne	a4, t2, 0x31c <fail>
+
+000000b8 <test_5>:
+      b8:      	addi	gp, zero, 0x5
+      bc:      	lui	a3, 0x80000
+      c0:      	srli	a4, a3, 0xe
+      c4:      	lui	t2, 0x20
+      c8:      	bne	a4, t2, 0x31c <fail>
+
+000000cc <test_6>:
+      cc:      	addi	gp, zero, 0x6
+      d0:      	lui	a3, 0x80000
+      d4:      	addi	a3, a3, 0x1
+      d8:      	srli	a4, a3, 0x1f
+      dc:      	addi	t2, zero, 0x1
+      e0:      	bne	a4, t2, 0x31c <fail>
+
+000000e4 <test_7>:
+      e4:      	addi	gp, zero, 0x7
+      e8:      	addi	a3, zero, -0x1
+      ec:      	srli	a4, a3, 0x0
+      f0:      	addi	t2, zero, -0x1
+      f4:      	bne	a4, t2, 0x31c <fail>
+
+000000f8 <test_8>:
+      f8:      	addi	gp, zero, 0x8
+      fc:      	addi	a3, zero, -0x1
+     100:      	srli	a4, a3, 0x1
+     104:      	lui	t2, 0x80000
+     108:      	addi	t2, t2, -0x1
+     10c:      	bne	a4, t2, 0x31c <fail>
+
+00000110 <test_9>:
+     110:      	addi	gp, zero, 0x9
+     114:      	addi	a3, zero, -0x1
+     118:      	srli	a4, a3, 0x7
+     11c:      	lui	t2, 0x2000
+     120:      	addi	t2, t2, -0x1
+     124:      	bne	a4, t2, 0x31c <fail>
+
+00000128 <test_10>:
+     128:      	addi	gp, zero, 0xa
+     12c:      	addi	a3, zero, -0x1
+     130:      	srli	a4, a3, 0xe
+     134:      	lui	t2, 0x40
+     138:      	addi	t2, t2, -0x1
+     13c:      	bne	a4, t2, 0x31c <fail>
+
+00000140 <test_11>:
+     140:      	addi	gp, zero, 0xb
+     144:      	addi	a3, zero, -0x1
+     148:      	srli	a4, a3, 0x1f
+     14c:      	addi	t2, zero, 0x1
+     150:      	bne	a4, t2, 0x31c <fail>
+
+00000154 <test_12>:
+     154:      	addi	gp, zero, 0xc
+     158:      	lui	a3, 0x21212
+     15c:      	addi	a3, a3, 0x121
+     160:      	srli	a4, a3, 0x0
+     164:      	lui	t2, 0x21212
+     168:      	addi	t2, t2, 0x121
+     16c:      	bne	a4, t2, 0x31c <fail>
+
+00000170 <test_13>:
+     170:      	addi	gp, zero, 0xd
+     174:      	lui	a3, 0x21212
+     178:      	addi	a3, a3, 0x121
+     17c:      	srli	a4, a3, 0x1
+     180:      	lui	t2, 0x10909
+     184:      	addi	t2, t2, 0x90
+     188:      	bne	a4, t2, 0x31c <fail>
+
+0000018c <test_14>:
+     18c:      	addi	gp, zero, 0xe
+     190:      	lui	a3, 0x21212
+     194:      	addi	a3, a3, 0x121
+     198:      	srli	a4, a3, 0x7
+     19c:      	lui	t2, 0x424
+     1a0:      	addi	t2, t2, 0x242
+     1a4:      	bne	a4, t2, 0x31c <fail>
+
+000001a8 <test_15>:
+     1a8:      	addi	gp, zero, 0xf
+     1ac:      	lui	a3, 0x21212
+     1b0:      	addi	a3, a3, 0x121
+     1b4:      	srli	a4, a3, 0xe
+     1b8:      	lui	t2, 0x8
+     1bc:      	addi	t2, t2, 0x484
+     1c0:      	bne	a4, t2, 0x31c <fail>
+
+000001c4 <test_16>:
+     1c4:      	addi	gp, zero, 0x10
+     1c8:      	lui	a3, 0x21212
+     1cc:      	addi	a3, a3, 0x121
+     1d0:      	srli	a4, a3, 0x1f
+     1d4:      	addi	t2, zero, 0x0
+     1d8:      	bne	a4, t2, 0x31c <fail>
+
+000001dc <test_17>:
+     1dc:      	addi	gp, zero, 0x11
+     1e0:      	lui	a1, 0x80000
+     1e4:      	srli	a1, a1, 0x7
+     1e8:      	lui	t2, 0x1000
+     1ec:      	bne	a1, t2, 0x31c <fail>
+
+000001f0 <test_18>:
+     1f0:      	addi	gp, zero, 0x12
+     1f4:      	addi	tp, zero, 0x0
+     1f8:      	lui	ra, 0x80000
+     1fc:      	srli	a4, ra, 0x7
+     200:      	addi	t1, a4, 0x0
+     204:      	addi	tp, tp, 0x1
+     208:      	addi	t0, zero, 0x2
+     20c:      	bne	tp, t0, 0x1f8 <test_18+0x8>
+     210:      	lui	t2, 0x1000
+     214:      	bne	t1, t2, 0x31c <fail>
+
+00000218 <test_19>:
+     218:      	addi	gp, zero, 0x13
+     21c:      	addi	tp, zero, 0x0
+     220:      	lui	ra, 0x80000
+     224:      	srli	a4, ra, 0xe
+     228:      	addi	zero, zero, 0x0
+     22c:      	addi	t1, a4, 0x0
+     230:      	addi	tp, tp, 0x1
+     234:      	addi	t0, zero, 0x2
+     238:      	bne	tp, t0, 0x220 <test_19+0x8>
+     23c:      	lui	t2, 0x20
+     240:      	bne	t1, t2, 0x31c <fail>
+
+00000244 <test_20>:
+     244:      	addi	gp, zero, 0x14
+     248:      	addi	tp, zero, 0x0
+     24c:      	lui	ra, 0x80000
+     250:      	addi	ra, ra, 0x1
+     254:      	srli	a4, ra, 0x1f
+     258:      	addi	zero, zero, 0x0
+     25c:      	addi	zero, zero, 0x0
+     260:      	addi	t1, a4, 0x0
+     264:      	addi	tp, tp, 0x1
+     268:      	addi	t0, zero, 0x2
+     26c:      	bne	tp, t0, 0x24c <test_20+0x8>
+     270:      	addi	t2, zero, 0x1
+     274:      	bne	t1, t2, 0x31c <fail>
+
+00000278 <test_21>:
+     278:      	addi	gp, zero, 0x15
+     27c:      	addi	tp, zero, 0x0
+     280:      	lui	ra, 0x80000
+     284:      	srli	a4, ra, 0x7
+     288:      	addi	tp, tp, 0x1
+     28c:      	addi	t0, zero, 0x2
+     290:      	bne	tp, t0, 0x280 <test_21+0x8>
+     294:      	lui	t2, 0x1000
+     298:      	bne	a4, t2, 0x31c <fail>
+
+0000029c <test_22>:
+     29c:      	addi	gp, zero, 0x16
+     2a0:      	addi	tp, zero, 0x0
+     2a4:      	lui	ra, 0x80000
+     2a8:      	addi	zero, zero, 0x0
+     2ac:      	srli	a4, ra, 0xe
+     2b0:      	addi	tp, tp, 0x1
+     2b4:      	addi	t0, zero, 0x2
+     2b8:      	bne	tp, t0, 0x2a4 <test_22+0x8>
+     2bc:      	lui	t2, 0x20
+     2c0:      	bne	a4, t2, 0x31c <fail>
+
+000002c4 <test_23>:
+     2c4:      	addi	gp, zero, 0x17
+     2c8:      	addi	tp, zero, 0x0
+     2cc:      	lui	ra, 0x80000
+     2d0:      	addi	ra, ra, 0x1
+     2d4:      	addi	zero, zero, 0x0
+     2d8:      	addi	zero, zero, 0x0
+     2dc:      	srli	a4, ra, 0x1f
+     2e0:      	addi	tp, tp, 0x1
+     2e4:      	addi	t0, zero, 0x2
+     2e8:      	bne	tp, t0, 0x2cc <test_23+0x8>
+     2ec:      	addi	t2, zero, 0x1
+     2f0:      	bne	a4, t2, 0x31c <fail>
+
+000002f4 <test_24>:
+     2f4:      	addi	gp, zero, 0x18
+     2f8:      	srli	ra, zero, 0x4
+     2fc:      	addi	t2, zero, 0x0
+     300:      	bne	ra, t2, 0x31c <fail>
+
+00000304 <test_25>:
+     304:      	addi	gp, zero, 0x19
+     308:      	addi	ra, zero, 0x21
+     30c:      	srli	zero, ra, 0xa
+     310:      	addi	t2, zero, 0x0
+     314:      	bne	zero, t2, 0x31c <fail>
+     318:      	bne	zero, gp, 0x330 <pass>
+
+0000031c <fail>:
+     31c:      	fence	iorw, iorw
+     320:      	slli	t6, gp, 0x1
+     324:      	ori	t6, t6, 0x1
+     328:      	sw	t6, 0x7f0(zero)
+     32c:      	jal	zero, 0x32c <fail+0x10>
+
+00000330 <pass>:
+     330:      	fence	iorw, iorw
+     334:      	addi	t6, zero, 0x1
+     338:      	sw	t6, 0x7f0(zero)
+     33c:      	jal	zero, 0x33c <pass+0xc>
+     340:      	jal	zero, 0x340 <pass+0x10>

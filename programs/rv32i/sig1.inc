@@ -1,0 +1,1 @@
+.equ SIG, 0xACEA7256
